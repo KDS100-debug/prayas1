@@ -578,3 +578,124 @@
       at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
 3:31:27 pm [vite] (client) page reload pages/bokakhat-chitrakala-bidyalay/chitrakala.html
 3:31:28 pm [vite] (client) page reload public/pages/bokakhat-chitrakala-bidyalay/chitrakala.html
+3:34:29 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+3:39:59 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+3:45:29 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+3:51:00 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+3:56:30 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+4:02:00 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+4:07:30 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+4:13:00 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+4:17:54 pm [vite] (client) page reload pages/school/admit-card-template-1.html
+4:17:55 pm [vite] (client) page reload public/pages/school/admit-card-template-1.html
+4:18:23 pm [vite] (client) page reload pages/school/admit-card-template-2.html
+4:18:24 pm [vite] (client) page reload pages/school/admit-card-template-3.html
+4:18:26 pm [vite] (client) page reload public/pages/school/admit-card-template-2.html
+4:18:27 pm [vite] (client) page reload public/pages/school/admit-card-template-3.html
+4:18:30 pm [vite] Internal server error: Cannot find module 'C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-CvfTChi5.js' imported from C:\Users\sajja\Downloads\PAC\node_modules\vite\dist\node\chunks\dep-Cohbwjf9.js
+      at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+      at moduleResolve (node:internal/modules/esm/resolve:952:10)
+      at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at u (file:///C:/Users/sajja/Downloads/PAC/node_modules/@tailwindcss/node/dist/esm-cache.loader.mjs:1:69)
+      at nextResolve (node:internal/modules/esm/hooks:864:28)
+      at Hooks.resolve (node:internal/modules/esm/hooks:306:30)
+      at MessagePort.handleMessage (node:internal/modules/esm/worker:196:24)
+      at [nodejs.internal.kHybridDispatch] (node:internal/event_target:831:20)
+      at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)
+4:18:58 pm [vite] (client) page reload pages/school/admit-card-template-2.html
+4:18:59 pm [vite] (client) page reload pages/school/admit-card-template-3.html
+4:19:01 pm [vite] (client) page reload public/pages/school/admit-card-template-2.html
+4:19:02 pm [vite] (client) page reload public/pages/school/admit-card-template-3.html
+4:19:28 pm [vite] (client) page reload .next/server/app/index.html
+4:19:28 pm [vite] (client) page reload .next/server/app/_global-error.html
+4:19:28 pm [vite] (client) page reload .next/server/app/school.html
+4:19:28 pm [vite] (client) page reload .next/server/app/_not-found.html
+4:19:28 pm [vite] (client) page reload .next/server/pages/404.html
+4:19:28 pm [vite] (client) page reload .next/server/pages/500.html
+4:19:48 pm [vite] (client) page reload .next/server/app/index.html
+4:19:48 pm [vite] (client) page reload .next/server/app/_global-error.html
+4:19:48 pm [vite] (client) page reload .next/server/app/school.html
+4:19:48 pm [vite] (client) page reload .next/server/app/_not-found.html
+4:19:48 pm [vite] (client) page reload .next/server/pages/404.html
+4:19:48 pm [vite] (client) page reload .next/server/pages/500.html

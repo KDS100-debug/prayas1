@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admit Card - Bokakhat Jatiya Bidyalaya</title>
+<title id="pageTitle">Admit Card - Bokakhat Jatiya Bidyalaya</title>
 
 <style>
     * {
@@ -264,12 +264,12 @@
 <div class="card" id="admitCard">
     <div class="header">
         <div class="logo-box">
-            <img src="../../assets/images/SCHOOLS/s1l.png" class="logo" alt="Bokakhat Jatiya Bidyalaya logo">
+            <img id="schoolLogo" src="../../assets/images/SCHOOLS/s1l.png" class="logo" alt="Bokakhat Jatiya Bidyalaya logo">
         </div>
 
         <div class="school-info">
-            <div class="school-name">Bokakhat Jatiya Bidyalaya</div>
-            <div class="subtitle">Established: 2006</div>
+            <div id="schoolName" class="school-name">Bokakhat Jatiya Bidyalaya</div>
+            <div id="schoolSubtitle" class="subtitle">Established: 2006</div>
             <div class="title">ADMIT CARD</div>
         </div>
 
@@ -306,17 +306,51 @@
 
         <div class="signature-block">
             <div class="signature-box">
-                <img src="../../assets/images/SCHOOLS/s1s.png" class="signature-img" alt="Head signature">
+                <img id="signatureImage" src="../../assets/images/SCHOOLS/s1s.png" class="signature-img" alt="Head signature">
             </div>
             <div class="sig-line">
                 Head of Institution<br>
-                Bokakhat Jatiya Bidyalaya
+                <span id="signatureSchoolName">Bokakhat Jatiya Bidyalaya</span>
             </div>
         </div>
     </div>
 </div>
 
 <script>
+    const SCHOOL_CONFIG = {
+        bokakhat: {
+            name: "Bokakhat Jatiya Bidyalaya",
+            subtitle: "Established: 2006",
+            logo: "../../assets/images/SCHOOLS/s1l.png",
+            signature: "../../assets/images/SCHOOLS/s1s.png"
+        },
+        brahmaputra: {
+            name: "Brahmaputra Jatiya Bidyalaya",
+            subtitle: "Rongagora, Assam",
+            logo: "../../assets/images/SCHOOLS/s2l.png",
+            signature: "../../assets/images/SCHOOLS/s2s.png"
+        },
+        mohuramukh: {
+            name: "Mohuramukh Jatiya Bidyalaya",
+            subtitle: "Mohuramukh, Assam",
+            logo: "../../assets/images/SCHOOLS/s3l.jpg",
+            signature: "../../assets/images/SCHOOLS/S3s.jpeg"
+        }
+    };
+
+    function applySchoolConfig() {
+        const key = new URLSearchParams(window.location.search).get("school") || "bokakhat";
+        const school = SCHOOL_CONFIG[key] || SCHOOL_CONFIG.bokakhat;
+        document.title = `Admit Card - ${school.name}`;
+        document.getElementById("pageTitle").textContent = `Admit Card - ${school.name}`;
+        document.getElementById("schoolName").textContent = school.name;
+        document.getElementById("schoolSubtitle").textContent = school.subtitle;
+        document.getElementById("signatureSchoolName").textContent = school.name;
+        document.getElementById("schoolLogo").src = school.logo;
+        document.getElementById("schoolLogo").alt = `${school.name} logo`;
+        document.getElementById("signatureImage").src = school.signature;
+    }
+
     function generateCard() {
         const name = document.getElementById("inputName").value.trim();
         const roll = document.getElementById("inputRoll").value.trim();
@@ -334,6 +368,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+        applySchoolConfig();
         document.getElementById("exam_date").textContent = new Date().toLocaleDateString("en-GB");
     });
 </script>
