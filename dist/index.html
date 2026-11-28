@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayas Adhyayan Chakra</title>
+  <style>
+    @media (max-width: 640px) {
+      .home-page .hero-actions .button,
+      .home-page .hero-actions button,
+      .home-page .school-show-more,
+      .home-page .expandable-copy + button {
+        min-height: 32px !important;
+        padding: 5px 9px !important;
+        font-size: .72rem !important;
+        line-height: 1.15 !important;
+      }
+    }
+
+    .home-page img[src*="s1l.png"] {
+      border-radius: 50% !important;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .home-page .school-image-frame--circular {
+      width: min(100%, 230px) !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      border-radius: 50% !important;
+    }
+
+    .home-page #schools .school-card .school-image-frame--circular {
+      width: 230px !important;
+      height: 230px !important;
+      min-height: 230px !important;
+      aspect-ratio: 1 / 1 !important;
+      border-radius: 50% !important;
+    }
+
+    .home-page #schools .school-card .school-image-frame--circular .school-image {
+      border-radius: 50% !important;
+    }
+
+    .home-page #schools .school-card .school-image {
+      object-fit: contain !important;
+      object-position: center;
+      transform: none !important;
+      background: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .home-page #initiatives .initiative-card > a {
+        min-height: 26px !important;
+        padding: 3px 7px !important;
+        font-size: .62rem !important;
+        line-height: 1.1 !important;
+      }
+
+      .home-page .stats-grid .stat,
+      .home-page .stats-grid .stat strong {
+        color: #000 !important;
+      }
+
+      .home-page .school-detail-header h2 {
+        font-size: 1.2rem !important;
+        line-height: 1.15 !important;
+      }
+
+      .home-page .school-detail-text p {
+        font-size: .78rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 10px !important;
+      }
+
+      .home-page .principal-card,
+      .home-page .principal-card a {
+        font-size: .74rem !important;
+      }
+
+      .home-page .principal-card h3 {
+        font-size: .95rem !important;
+      }
+
+      .home-page .school-detail-body {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      .home-page .school-detail-body .principal-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .home-page .school-show-more,
+      .home-page .copy-show-more,
+      .home-page .expandable-copy + button {
+        min-height: 26px !important;
+        padding: 3px 7px !important;
+        font-size: .62rem !important;
+        line-height: 1.1 !important;
+      }
+
+      .home-page .hero .copy-show-more {
+        min-height: 26px !important;
+        padding: 3px 7px !important;
+        font-size: .62rem !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="/assets/index-BzQgWEuT.css">
+</head>
+<body class="home-page">
+  <nav class="navbar">
+    <a class="logo" href="#">
+      <img src="/assets/logo-DB_79Hu0.jpg" alt="Prayas Logo">
+      <span>Prayas Adhyayan Chakra</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about-us">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#schools">Schools</a></li>
+      <li><a href="#initiatives">Initiatives</a></li>
+      <li><a href="pages/school/school.html">School Portal</a></li>
+      <li>
+        <a class="nav-login-link" href="pages/admin.html#admin-login" id="adminLoginLink">
+          <svg class="login-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+          </svg>
+          Login
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-kicker">Founded in 1996 in Bokakhat, Assam</p>
+        <h1>Prayas Adhyayan Chakra: Fostering Social Justice Through Education and Cultural Preservation</h1>
+        <p class="expandable-copy">
+          Prayas Adhyayan Chakra (প্ৰয়াস অধ্যয়ন চক্ৰ, PACB henceforth) is a non-profit,
+          non-governmental organization founded in 1996 in Bokakhat, Assam. Guided by the
+          constitutional values of equality, justice, and fraternity, PACB works to create
+          an equitable society through education and cultural preservation, particularly
+          focusing on marginalized communities.
+        </p>
+        <div class="hero-actions hero-quick-actions">
+          <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+          <a class="button" href="#schools">Explore</a>
+          <a class="button secondary" href="#about-us">About PACB</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="prayas-showcase" aria-label="Prayas image and video showcase" data-prayas-showcase>
+      <div class="prayas-showcase-frame">
+        <video class="prayas-slide-media prayas-video-slide is-active" src="/assets/INTRO%20LOGO%20VIDEO-CyzYgbci.mp4" poster="/assets/logo-DB_79Hu0.jpg" autoplay muted loop playsinline controls aria-label="Prayas introduction video"></video>
+        <img class="prayas-slide-media prayas-slide-contain" src="/assets/logo-DB_79Hu0.jpg" alt="Prayas Adhyayan Chakra logo">
+        <img class="prayas-slide-media" src="/assets/PRAYAS%20BOOK%20RALLY-CFgJRK3d.jpeg" alt="Prayas Book Rally">
+        <img class="prayas-slide-media" src="/assets/prayas-d2RXDcZK.jpeg" alt="Prayas community program">
+        <img class="prayas-slide-media" src="/assets/prayas2-DyIsr76g.jpeg" alt="Prayas education program">
+      </div>
+      <div class="prayas-showcase-dots" aria-label="Media navigation">
+        <button class="is-active" type="button" aria-label="Show introduction video" aria-current="true"></button>
+        <button type="button" aria-label="Show logo image"></button>
+        <button type="button" aria-label="Show image 2"></button>
+        <button type="button" aria-label="Show image 3"></button>
+        <button type="button" aria-label="Show image 4"></button>
+      </div>
+    </section>
+
+    <section class="section alt" id="about-us">
+      <div class="section-inner">
+        <h2 class="section-title">Prayas Adhyayan Chakra</h2>
+        <p class="section-lead">
+          PACB began as a grassroots study circle serving rural areas around Bokakhat,
+          addressing the educational needs of economically disadvantaged children.
+        </p>
+
+        <div class="two-column">
+          <div class="story-panel">
+            <h3>Our Mission</h3>
+            <p class="expandable-copy">
+              PACB is deeply committed to preserving and promoting the languages and cultures
+              of Assam's diverse communities, with particular attention to those historically
+              marginalized and discriminated against.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+            <p class="expandable-copy">
+              Through our network of educational and cultural institutions, we work to build
+              communities that prioritize improving their socio-economic conditions while
+              celebrating their unique cultural heritage.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+          </div>
+
+          <div class="highlight-panel">
+            <h3>Current Initiatives</h3>
+            <ul class="initiative-list">
+              <li>Three schools affiliated to Assam Jatiya Bidyalay, Guwahati</li>
+              <li>Five programs providing arts and cultural education</li>
+              <li>A community library and an art gallery</li>
+              <li>An in-house publication</li>
+              <li>A book rally campaign promoting progressive literature</li>
+            </ul>
+            <p class="expandable-copy">
+              Our efforts consistently highlight the works of regional writers and artists,
+              fostering dialogue around progressive literature and cultural expression.
+              We believe that by combining quality education with cultural and political
+              consciousness, we can empower communities to shape a more just and equitable future.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+            <div class="stats-grid">
+              <div class="stat"><strong>3</strong>Schools</div>
+              <div class="stat"><strong>5</strong>Cultural programs</div>
+              <div class="stat"><strong>1996</strong>Founded</div>
+              <div class="stat"><strong>28+</strong>Years of service</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="section-inner">
+        <h2 class="section-title">Our Journey</h2>
+        <p class="section-lead">
+          PACB began as a grassroots study circle serving rural areas around Bokakhat,
+          addressing the educational needs of economically disadvantaged children.
+        </p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">1996</div>
+            <p>
+              PACB began as a grassroots study circle serving rural areas around Bokakhat,
+              addressing the educational needs of economically disadvantaged children.
+            </p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Early Work</div>
+            <p>
+              Early initiatives included awareness campaigns encouraging students to pursue
+              formal education and textbook distribution drives for families unable to afford
+              educational materials.
+            </p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2004</div>
+            <p>
+              A significant milestone came with the establishment of Bokakhat Jatiya Bidyalay,
+              which has since grown into a network of four schools.
+            </p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Today</div>
+            <p>
+              These institutions specifically serve impoverished communities in remote and
+              riverine areas, implementing scientific and evidence-based educational practices
+              designed to foster holistic student development.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="section-inner">
+        <div class="flagship">
+          <img class="school-image--circular" src="/assets/s1l-D2NbIfj3.png" alt="Bokakhat Jatiya Bidyalay campus">
+          <div class="flagship-copy">
+            <h3>Bokakhat Jatiya Bidyalay: Our Flagship Institution</h3>
+            <p class="expandable-copy">
+              Established in 2004 near the Agaratoli range of Kaziranga National Park, Bokakhat
+              Jatiya Bidyalay provides education from pre-primary through Class XII. Students
+              can pursue Science, Humanities, and Commerce after matriculation.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+            <p class="expandable-copy">
+              The school serves over 580 students with 32 teachers and includes a science laboratory,
+              computer lab, residential facilities, and co-curricular learning in Satriya dance,
+              music, visual arts, and violin.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+            <p class="expandable-copy">
+              Students have excelled in the National Children's Science Congress and other state
+              and national competitions, with graduates entering institutions such as NLUJA,
+              EFLU, IISER, Cotton University, and Guwahati Medical College.
+            </p>
+            <button class="copy-show-more" type="button" aria-expanded="false">Show more</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="schools">
+      <div class="section-inner">
+        <h2 class="section-title">Our Schools</h2>
+        <p class="section-lead">
+          PACB's schools serve children across Bokakhat, Mohuramukh, Rongagora, and
+          Uportemera-Joraguri, with special focus on remote and riverine communities.
+        </p>
+
+        <div class="initiatives-grid">
+          <article class="school-card">
+            <span class="tilted-media school-image-frame--circular"><img class="school-image" src="/assets/s1l-D2NbIfj3.png" alt="Bokakhat Jatiya Bidyalay"></span>
+            <div class="school-content">
+              <h3>Bokakhat Jatiya Bidyalay</h3>
+              <div class="school-meta">
+                <span>Est. 2004</span>
+                <span>Pre-primary to XII</span>
+              </div>
+              <p>
+                PACB's flagship school, offering academic streams, modern labs, residential
+                support, and a strong co-curricular program.
+              </p>
+              <button class="school-show-more" type="button" data-school="bokakhat">Show more</button>
+            </div>
+          </article>
+
+          <article class="school-card">
+            <span class="tilted-media"><img class="school-image" src="/assets/s3l-BCQzLVD3.jpg" alt="Mohuramukh Jatiya Bidyalay"></span>
+            <div class="school-content">
+              <h3>Mohuramukh Jatiya Bidyalay</h3>
+              <div class="school-meta">
+                <span>Est. 2015</span>
+                <span>Pre-primary to X</span>
+              </div>
+              <p>
+                Founded to address the educational requirements of the Mohuramukh region with
+                dedicated teaching and community-focused schooling.
+              </p>
+              <button class="school-show-more" type="button" data-school="mohuramukh">Show more</button>
+            </div>
+          </article>
+
+          <article class="school-card">
+            <span class="tilted-media"><img class="school-image" src="/assets/s2l-BQCrEUcF.png" alt="Brahmaputra Jatiya Bidyalay"></span>
+            <div class="school-content">
+              <h3>Brahmaputra Jatiya Bidyalay</h3>
+              <div class="school-meta">
+                <span>Est. 2006</span>
+                <span>Pre-primary to X</span>
+              </div>
+              <p>
+                Located along the banks of the Dhansiri River in Rongagora, the school delivers
+                comprehensive education to the local community.
+              </p>
+              <button class="school-show-more" type="button" data-school="brahmaputra">Show more</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="initiatives">
+      <div class="section-inner">
+        <h2 class="section-title">Education, Arts, Literature, Community</h2>
+        <p class="section-lead">
+          PACB highlights regional writers and artists, creating dialogue around progressive
+          literature, cultural expression, and community self-confidence.
+        </p>
+        <div class="sections-grid">
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/SCHOOLLOGO-Cxfe9cxB.png" alt="Schools logo" class="initiative-logo"></span>
+              <h3>Schools</h3>
+            </div>
+            <p>Four schools affiliated to Assam Jatiya Bidyalay, Guwahati.</p>
+            <a href="pages/school/school.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/chitrakala-logo-DeQCRYnu.jpeg" alt="Bokakhat Chitrakala Bidyalay logo" class="initiative-logo"></span>
+              <h3>Bokakhat Chitrakala Bidyalay</h3>
+            </div>
+            <p>Arts education and visual expression for young learners.</p>
+            <a href="pages/bokakhat-chitrakala-bidyalay/chitrakala.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><div class="initiative-logo-rotator" role="img" aria-label="Prayas Book Rally logos">
+                <img src="/assets/PRAYAS%20BOOK%20RALLY-CFgJRK3d.jpeg" alt="" aria-hidden="true">
+                <img src="/assets/PRAYAS%20BOOK%20RALLY%202-y6Ats5QK.jpeg" alt="" aria-hidden="true">
+              </div></span>
+              <h3>Prayas Book Rally</h3>
+            </div>
+            <p>A campaign promoting progressive literature and reading culture.</p>
+            <a href="pages/book-rally/bookrally.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/COMPUTERLOGO-BfODXA_c.jpg" alt="Computer Education Center logo" class="initiative-logo"></span>
+              <h3>Computer Education Center</h3>
+            </div>
+            <p>Technology learning that supports modern education.</p>
+            <a href="pages/computer-education/computer.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/SANGEETKALA-BPeQ8iWS.webp" alt="Sangeet Kala Academy logo" class="initiative-logo"></span>
+              <h3>Sangeet Kala Academy</h3>
+            </div>
+            <p>Music and cultural education rooted in local heritage.</p>
+            <a href="pages/sangeet-kala-academy/sangeet.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/logo-DB_79Hu0.jpg" alt="Publications logo" class="initiative-logo"></span>
+              <h3>Publications</h3>
+            </div>
+            <p>In-house publication work supporting writers and public dialogue.</p>
+            <a href="pages/publications/publications.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/AAMARPOTHAR-D8d33lrj.jpeg" alt="Amar Pathar logo" class="initiative-logo"></span>
+              <h3>Amar Pathar</h3>
+            </div>
+            <p>Community, arts, and cultural preservation initiatives.</p>
+            <a href="pages/amar-pathar/amarpathar.html">Open</a>
+          </div>
+          <div class="initiative-card">
+            <div class="initiative-card-top">
+              <span class="tilted-media"><img src="/assets/KABYAKANAN-CRmfOZ2_.jpg" alt="Prayas Kabya Kanon logo" class="initiative-logo"></span>
+              <h3>Prayas Kabya Kanon</h3>
+            </div>
+            <p>A space for poetry, language, and literary expression.</p>
+            <a href="pages/kabya-kanan/kabya-kanan.html">Open</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="userAuthoritySection" class="authority-section" aria-live="polite">
+      <div class="authority-card">
+        <h2>User Authority</h2>
+        <p>
+          This protected section is reserved for authorized users of Prayas Adhyayan Chakra.
+          Use it for internal authority notes, admin references, and organization-level links.
+        </p>
+        <div class="authority-grid">
+          <div class="authority-item">
+            <strong>Authorized Access</strong>
+            <p>Access granted after password verification.</p>
+          </div>
+          <div class="authority-item">
+            <strong>Internal Use</strong>
+            <p>Add private operational links, notices, or documentation here.</p>
+          </div>
+          <div class="authority-item">
+            <strong>Status</strong>
+            <p>Authority panel is unlocked for this browser session.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer home-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-logo-section">
+          <img src="/assets/logo-DB_79Hu0.jpg" alt="PRAYAS Logo" class="footer-logo">
+          <h2 class="footer-brand">PRAYAS ADHYAYAN CHAKRA</h2>
+        </div>
+        <div class="footer-description">
+          <p>
+            Through nearly three decades of service, PACB continues to uphold its founding belief
+            that education remains the most powerful instrument for realizing the vision of an
+            equal and just society.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#about-us">About</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#schools">Schools</a></li>
+            <li><a href="#initiatives">Initiatives</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Institutions</h3>
+          <ul>
+            <li><a href="pages/school/school.html">School Portal</a></li>
+            <li><a href="pages/bokakhat-chitrakala-bidyalay/chitrakala.html">Chitrakala Bidyalay</a></li>
+            <li><a href="pages/sangeet-kala-academy/sangeet.html">Sangeet Kala Academy</a></li>
+            <li><a href="pages/publications/publications.html">Publications</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="pages/book-rally/bookrally.html">Book Rally</a></li>
+            <li><a href="pages/amar-pathar/amarpathar.html">Amar Pathar</a></li>
+            <li><a href="pages/kabya-kanan/kabya-kanan.html">Kabya Kanan</a></li>
+            <li><a href="#site-login">Authority Access</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social" aria-label="Social links">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#" class="social-link facebook" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 8.8V6.9c0-.7.5-.9.9-.9H17V2.4L14.1 2C10.9 2 9 3.9 9 7.3v1.5H6v4h3V22h4v-9.2h3.3l.6-4H14z"></path>
+            </svg>
+          </a>
+          <a href="#" class="social-link instagram" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1.2"></circle>
+            </svg>
+          </a>
+          <a href="#" class="social-link youtube" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12s0-3.4-.4-5a3 3 0 0 0-2.1-2.1C17.8 4.5 12 4.5 12 4.5s-5.8 0-7.5.4A3 3 0 0 0 2.4 7C2 8.6 2 12 2 12s0 3.4.4 5a3 3 0 0 0 2.1 2.1c1.7.4 7.5.4 7.5.4s5.8 0 7.5-.4a3 3 0 0 0 2.1-2.1c.4-1.6.4-5 .4-5z"></path>
+              <path d="M10 15.5v-7l6 3.5-6 3.5z"></path>
+            </svg>
+          </a>
+          <a href="#" class="social-link website" aria-label="Website" title="Website">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21"></path>
+              <path d="M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" id="site-login">
+      <div class="footer-bottom-container">
+        <div class="footer-copyright">
+          <p>&copy; 2026 PRAYAS ADHYAYAN CHAKRA. All rights reserved.</p>
+          <p class="footer-created-by">
+            Created by
+            <a class="creator-link" href="https://www.ashishalamkabir.com/" target="_blank" rel="noopener noreferrer">ASHISH ALAM KABIR</a>
+            and <strong>Farhan Ahmed</strong>
+          </p>
+        </div>
+        <div class="footer-login-links">
+          <a href="pages/admin.html" id="authorityLoginLink" class="authority-login-link">
+            <svg class="login-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+            </svg>
+            user-authority
+          </a>
+          <a href="#" id="confidentialLoginLink" class="authority-login-link">
+            <svg class="login-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <path d="M7 11V8a5 5 0 0 1 10 0v3"></path>
+            </svg>
+            Confidential
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authorityModal" class="authority-modal" role="dialog" aria-modal="true" aria-labelledby="authorityModalTitle">
+    <div class="authority-dialog">
+      <h2 id="authorityModalTitle">User Authority Login</h2>
+      <p>Enter the authority password to open the protected section.</p>
+      <label for="authorityPassword">Password</label>
+      <input id="authorityPassword" type="password" autocomplete="current-password">
+      <label class="password-reveal-toggle"><input type="checkbox" data-password-toggle="authorityPassword"> Show password</label>
+      <div class="authority-actions">
+        <button id="authoritySubmit" class="authority-submit" type="button">Open Section</button>
+        <button id="authorityCancel" class="authority-cancel" type="button">Cancel</button>
+      </div>
+      <p id="authorityMessage" class="authority-message"></p>
+    </div>
+  </div>
+
+  <div id="confidentialModal" class="authority-modal" role="dialog" aria-modal="true" aria-labelledby="confidentialModalTitle">
+    <div class="authority-dialog">
+      <h2 id="confidentialModalTitle">Confidential Login</h2>
+      <p>Enter the confidential password to continue.</p>
+      <label for="confidentialPassword">Password</label>
+      <input id="confidentialPassword" type="password" autocomplete="current-password">
+      <label class="password-reveal-toggle"><input type="checkbox" data-password-toggle="confidentialPassword"> Show password</label>
+      <div class="authority-actions">
+        <button id="confidentialSubmit" class="authority-submit" type="button">Login</button>
+        <button id="confidentialCancel" class="authority-cancel" type="button">Cancel</button>
+      </div>
+      <p id="confidentialMessage" class="authority-message"></p>
+    </div>
+  </div>
+
+  <div id="schoolDetailModal" class="school-detail-modal" role="dialog" aria-modal="true" aria-labelledby="schoolDetailTitle">
+    <div class="school-detail-dialog">
+      <div class="school-detail-header">
+        <h2 id="schoolDetailTitle"></h2>
+        <button id="schoolDetailClose" class="school-detail-close" type="button" aria-label="Close school details">&times;</button>
+      </div>
+      <div class="school-detail-body">
+        <div id="schoolDetailText" class="school-detail-text"></div>
+        <aside id="schoolPrincipalCard" class="principal-card"></aside>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/responsive-site.js"></script>
+  <script src="assets/js/authority-login.js"></script>
+  <script src='assets/js/script.js'></script>
+  <script src="assets/js/main-nav.js"></script>
+</body>
+</html>

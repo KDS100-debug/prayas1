@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marksheet Template - Prayas Schools</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --ink: #111827;
+        --muted: #5f6b7a;
+        --line: #d8dee8;
+        --soft: #f4f7fb;
+        --panel: #ffffff;
+        --brand: #8f0000;
+        --brand-2: #1d6b4f;
+        --gold: #c68b12;
+    }
+
+    body {
+        background: #eef2f7;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+        min-height: 100vh;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .app-header {
+        align-items: center;
+        background: linear-gradient(90deg, #8f0000, #d40000);
+        color: #ffffff;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        padding: 14px 24px;
+    }
+
+    .app-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0;
+    }
+
+    .app-header a {
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 12px;
+        text-decoration: none;
+    }
+
+    .header-actions {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    .admin-badge {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 8px 11px;
+    }
+
+    .header-button {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 36px;
+        padding: 8px 12px;
+    }
+
+    .auth-lock {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 12px 28px rgba(17, 24, 39, 0.1);
+        margin: 42px auto;
+        max-width: 560px;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .auth-lock h1 {
+        color: var(--brand);
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .auth-lock p {
+        color: var(--muted);
+        margin-bottom: 16px;
+    }
+
+    .auth-lock a {
+        background: var(--brand);
+        border-radius: 6px;
+        color: #ffffff;
+        display: inline-flex;
+        font-weight: 800;
+        min-height: 38px;
+        padding: 9px 14px;
+        text-decoration: none;
+    }
+
+    .workspace {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0 auto;
+        max-width: 1420px;
+        padding: 18px;
+        width: 100%;
+    }
+
+    .controls {
+        display: grid;
+        gap: 14px;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+        padding: 16px;
+    }
+
+    .panel h2 {
+        color: var(--brand);
+        font-size: 15px;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .form-grid {
+        display: grid;
+        gap: 10px;
+    }
+
+    .form-row {
+        display: grid;
+        gap: 5px;
+    }
+
+    .form-row label {
+        color: #263241;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+        background: #ffffff;
+        border: 1px solid #b8c2cf;
+        border-radius: 6px;
+        color: var(--ink);
+        min-height: 35px;
+        padding: 7px 9px;
+        width: 100%;
+    }
+
+    .form-row textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .btn {
+        align-items: center;
+        border: 1px solid #aeb8c5;
+        border-radius: 6px;
+        background: #ffffff;
+        color: var(--ink);
+        display: inline-flex;
+        font-size: 13px;
+        font-weight: 800;
+        justify-content: center;
+        min-height: 38px;
+        padding: 8px 12px;
+    }
+
+    .btn-primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #ffffff;
+    }
+
+    .btn-green {
+        background: var(--brand-2);
+        border-color: var(--brand-2);
+        color: #ffffff;
+    }
+
+    .btn-danger {
+        color: #9d1111;
+    }
+
+    .marks-panel {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .marks-table-wrap {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+
+    .marks-input-table {
+        border-collapse: collapse;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .marks-input-table th,
+    .marks-input-table td {
+        border-bottom: 1px solid var(--line);
+        padding: 8px;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .marks-input-table th {
+        background: #f7f9fc;
+        color: #263241;
+        font-size: 12px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .marks-input-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .subject-cell {
+        font-weight: 800;
+        min-width: 170px;
+    }
+
+    .marks-input-table input {
+        border: 1px solid #b8c2cf;
+        border-radius: 5px;
+        min-width: 72px;
+        padding: 7px 8px;
+        width: 100%;
+    }
+
+    .preview-shell {
+        overflow-x: auto;
+    }
+
+    .marksheet {
+        background: #ffffff;
+        border: 2px solid #111111;
+        box-shadow: 0 14px 34px rgba(17, 24, 39, 0.13);
+        color: #111111;
+        margin: 0 auto 22px;
+        max-width: 980px;
+        min-height: 1120px;
+        padding: 26px 30px 30px;
+    }
+
+    .sheet-header {
+        align-items: center;
+        border-bottom: 2px solid #111111;
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 110px 1fr 110px;
+        padding-bottom: 14px;
+    }
+
+    .school-logo-box,
+    .sheet-spacer {
+        align-items: center;
+        display: flex;
+        height: 100px;
+        justify-content: center;
+        width: 110px;
+    }
+
+    .school-logo {
+        display: block;
+        max-height: 100px;
+        max-width: 110px;
+        object-fit: contain;
+    }
+
+    .school-text {
+        text-align: center;
+    }
+
+    .school-name {
+        font-size: 21px;
+        font-weight: 900;
+        line-height: 1.15;
+        text-transform: uppercase;
+    }
+
+    .school-place {
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    .sheet-title {
+        border: 1px solid #111111;
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 900;
+        margin-top: 10px;
+        padding: 4px 16px;
+        text-transform: uppercase;
+    }
+
+    .student-info {
+        display: grid;
+        gap: 10px 18px;
+        grid-template-columns: 1.25fr 0.7fr 0.7fr;
+        margin: 18px 0;
+    }
+
+    .info-field {
+        align-items: end;
+        display: grid;
+        gap: 7px;
+        grid-template-columns: auto 1fr;
+        min-width: 0;
+    }
+
+    .info-label {
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+    }
+
+    .info-value {
+        border-bottom: 1px solid #111111;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 24px;
+        min-width: 0;
+        overflow: hidden;
+        padding: 0 6px 3px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .result-table {
+        border-collapse: collapse;
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .result-table th,
+    .result-table td {
+        border: 1px solid #111111;
+        font-size: 11px;
+        padding: 7px 6px;
+        text-align: center;
+    }
+
+    .result-table th {
+        background: #f1f3f6;
+        font-weight: 900;
+    }
+
+    .result-table .subject-result {
+        font-weight: 800;
+        text-align: left;
+        width: 24%;
+    }
+
+    .summary-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 18px 0 10px;
+    }
+
+    .summary-box {
+        border: 1px solid #111111;
+        padding: 9px;
+        text-align: center;
+    }
+
+    .summary-label {
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .summary-value {
+        font-size: 16px;
+        font-weight: 900;
+        margin-top: 4px;
+    }
+
+    .sheet-footer {
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 36px;
+    }
+
+    .footer-note {
+        color: #333333;
+        font-size: 10px;
+        line-height: 1.5;
+        max-width: none;
+    }
+
+    .signature-grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .signature-block {
+        text-align: center;
+        min-width: 0;
+    }
+
+    .signature-space {
+        height: 66px;
+    }
+
+    .signature-line {
+        border-top: 1px solid #111111;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1.35;
+        padding-top: 5px;
+        white-space: nowrap;
+    }
+
+    .empty-message {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 14px;
+    }
+
+    .student-source-status {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .student-source-status.error {
+        color: #9d1111;
+    }
+
+    .student-matches {
+        background: #ffffff;
+        border: 1px solid #b8c9dc;
+        border-radius: 10px;
+        box-shadow: 0 14px 28px rgba(29, 54, 82, 0.18);
+        display: grid;
+        gap: 4px;
+        margin-top: 5px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding: 5px;
+        position: static;
+        width: 100%;
+    }
+
+    .student-search-wrap {
+        position: relative;
+    }
+
+    .student-match {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        color: var(--ink);
+        display: flex;
+        gap: 9px;
+        min-height: 47px;
+        padding: 7px 9px;
+        text-align: left;
+        width: 100%;
+    }
+
+    .student-match:hover,
+    .student-match:focus-visible {
+        background: #edf6ff;
+        border-color: #80b2e5;
+        outline: none;
+    }
+
+    .student-match-dot {
+        color: #16a34a;
+        font-size: 13px;
+        line-height: 1;
+    }
+
+    .student-search-wrap:focus-within input {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+        outline: none;
+    }
+
+    .student-match-copy {
+        display: grid;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .student-match-name {
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .student-match-meta {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .student-payment-details {
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    .student-payment-details h3 {
+        color: var(--brand);
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .student-payment-table-wrap {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        max-height: 260px;
+        overflow: auto;
+    }
+
+    .student-payment-table {
+        border-collapse: collapse;
+        font-size: 11px;
+        min-width: 520px;
+        width: 100%;
+    }
+
+    .student-payment-table th,
+    .student-payment-table td {
+        border-bottom: 1px solid var(--line);
+        padding: 6px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .student-payment-table th {
+        background: #f7f9fc;
+        color: #263241;
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+
+    .student-payment-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .payment-status-verified {
+        color: #147a36;
+        font-weight: 800;
+    }
+
+    .payment-status-pending {
+        color: #9d1111;
+        font-weight: 800;
+    }
+
+    @media (max-width: 1050px) {
+        .workspace {
+            grid-template-columns: 1fr;
+        }
+
+        .controls {
+            grid-template-columns: 1fr;
+        }
+
+        .marks-panel {
+            grid-column: auto;
+        }
+
+        .marksheet {
+            min-height: auto;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .app-header {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 12px 14px;
+        }
+
+        .header-actions {
+            justify-content: flex-start;
+        }
+
+        .workspace {
+            padding: 12px;
+        }
+
+        .sheet-header {
+            grid-template-columns: 80px 1fr;
+        }
+
+        .sheet-spacer {
+            display: none;
+        }
+
+        .school-logo-box {
+            height: 78px;
+            width: 80px;
+        }
+
+        .school-logo {
+            max-height: 78px;
+            max-width: 80px;
+        }
+
+        .school-name {
+            font-size: 18px;
+        }
+
+        .student-info,
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .info-field {
+            grid-template-columns: 108px 1fr;
+        }
+
+        .sheet-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+    }
+
+    @media print {
+        @page {
+            margin: 10mm;
+            size: A4 portrait;
+        }
+
+        body {
+            background: #ffffff;
+        }
+
+        .app-header,
+        .controls,
+        .marks-panel,
+        .screen-only {
+            display: none !important;
+        }
+
+        .workspace {
+            display: block;
+            max-width: none;
+            padding: 0;
+        }
+
+        .preview-shell {
+            overflow: visible;
+        }
+
+        .marksheet {
+            border: 2px solid #111111;
+            box-shadow: none;
+            margin: 0;
+            max-width: none;
+            min-height: auto;
+            padding: 18px 20px 20px;
+            width: 100%;
+        }
+
+        .result-table th,
+        .result-table td {
+            padding: 5px 4px;
+        }
+    }
+</style>
+<link rel="stylesheet" href="../../assets/css/advanced-theme.css">
+</head>
+<body>
+<header class="app-header screen-only">
+    <div class="app-title">Prayas School Marksheet Generator</div>
+    <div class="header-actions">
+        <span id="adminBadge" class="admin-badge" hidden></span>
+        <button class="header-button" type="button" id="logoutButton" hidden>Logout</button>
+        <a href="../../pages/admin.html">Back to Admin</a>
+    </div>
+</header>
+
+<div id="authLock" class="auth-lock screen-only" hidden>
+    <h1>Admin Login Required</h1>
+    <p>Only Super Admin and School Admin accounts can open the marksheet template.</p>
+    <a href="school.html">Go to School Portal Login</a>
+</div>
+
+<main class="workspace" id="marksheetWorkspace" hidden>
+    <section class="controls screen-only" aria-label="Marksheet controls">
+        <div class="panel">
+            <h2>Student Details</h2>
+            <div class="form-grid">
+                <div class="form-row">
+                    <label for="schoolSelect">School</label>
+                    <select id="schoolSelect"></select>
+                </div>
+                <div class="form-row">
+                    <label for="studentName">Student Name</label>
+                    <div class="student-search-wrap">
+                        <input id="studentName" type="search" placeholder="Type student name to search" autocomplete="off" aria-controls="studentMatches" aria-autocomplete="list">
+                        <div id="studentMatches" class="student-matches" aria-live="polite"></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="rollNumber">Roll Number</label>
+                    <select id="rollNumber">
+                        <option value="">Any roll number</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="classSelect">Class</label>
+                    <select id="classSelect"></select>
+                </div>
+                <div class="form-row">
+                    <label for="academicYear">Academic Year</label>
+                    <select id="academicYear" aria-label="Select academic year"></select>
+                </div>
+                <div class="form-row">
+                    <label for="issueDate">Date</label>
+                    <input id="issueDate" type="date">
+                </div>
+            </div>
+            <p id="studentSourceStatus" class="student-source-status" role="status" aria-live="polite">Loading students...</p>
+            <div class="button-row">
+                <button class="btn btn-primary" type="button" id="printButton">Print Marksheet</button>
+                <button class="btn" type="button" id="clearMarksButton">Clear Marks</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Class Subjects</h2>
+            <div class="form-grid">
+                <div class="form-row">
+                    <label for="setupClassName">Class Name</label>
+                    <input id="setupClassName" type="text" placeholder="Example: Class VI">
+                </div>
+                <div class="form-row">
+                    <label for="setupClassNameAssamese">Class Name (Assamese)</label>
+                    <input id="setupClassNameAssamese" type="text" placeholder="Optional Assamese class name">
+                </div>
+                <div class="form-row">
+                    <label for="subjectsInput">Subjects (English | Assamese)</label>
+                    <textarea id="subjectsInput" placeholder="One subject per line: English | Assamese"></textarea>
+                </div>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-green" type="button" id="saveSubjectsButton">Save Subjects</button>
+                <button class="btn btn-danger" type="button" id="deleteClassButton">Delete Class</button>
+                <button class="btn" type="button" id="resetSubjectsButton">Reset Defaults</button>
+            </div>
+            <div id="studentPaymentDetails" class="student-payment-details" aria-live="polite">
+                <h3>Selected Student Payments</h3>
+                <p class="empty-message">Select a student profile to view payment details.</p>
+            </div>
+        </div>
+
+        <div class="panel marks-panel">
+            <h2>Marks Entry</h2>
+            <div class="marks-table-wrap" id="marksEntryWrap"></div>
+        </div>
+    </section>
+
+    <section class="preview-shell" aria-label="Printable marksheet preview">
+        <div class="marksheet" id="marksheet">
+            <div class="sheet-header">
+                <div class="school-logo-box">
+                    <img id="sheetLogo" class="school-logo" src="../../assets/images/SCHOOLS/s1l.png" alt="School logo">
+                </div>
+                <div class="school-text">
+                    <div class="school-name" id="sheetSchoolName">Bokakhat Jatiya Bidyalaya</div>
+                    <div class="school-place" id="sheetSchoolPlace">Bokakhat, Assam</div>
+                    <div class="sheet-title" id="sheetTitle">Marksheet</div>
+                </div>
+                <div class="sheet-spacer"></div>
+            </div>
+
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label" id="labelName">Name</span>
+                    <span class="info-value" id="sheetStudentName">&mdash;</span>
+                </div>
+                <div class="info-field">
+                    <span class="info-label" id="labelClass">Class</span>
+                    <span class="info-value" id="sheetClassName">&mdash;</span>
+                </div>
+                <div class="info-field">
+                    <span class="info-label" id="labelRoll">Roll No.</span>
+                    <span class="info-value" id="sheetRollNumber">&mdash;</span>
+                </div>
+                <div class="info-field">
+                    <span class="info-label" id="labelAcademicYear">Academic Year</span>
+                    <span class="info-value" id="sheetAcademicYear">&mdash;</span>
+                </div>
+                <div class="info-field">
+                    <span class="info-label" id="labelDate">Date</span>
+                    <span class="info-value" id="sheetDate">&mdash;</span>
+                </div>
+            </div>
+
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th id="tableSubject">Subject</th>
+                        <th id="tableUnit1">1st Unit Test</th>
+                        <th id="tableHalfYearly">Half Yearly</th>
+                        <th id="tableUnit2">2nd Unit Test</th>
+                        <th id="tableAnnual">Annual</th>
+                        <th id="tableTotalMarks">Total Marks</th>
+                        <th id="tableGrade">Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="resultBody"></tbody>
+            </table>
+
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <div class="summary-label" id="labelGrandTotal">Grand Total</div>
+                    <div class="summary-value" id="summaryTotal">0/0</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label" id="labelPercentage">Percentage</div>
+                    <div class="summary-value" id="summaryPercent">0%</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label" id="labelSummaryGrade">Grade</div>
+                    <div class="summary-value" id="summaryGrade">-</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label" id="labelResult">Result</div>
+                    <div class="summary-value" id="summaryResult">-</div>
+                </div>
+            </div>
+
+            <div class="sheet-footer">
+                <div class="footer-note" id="footerNote">
+                    The final score is calculated from Unit Test 15%, Half Yearly 20%,
+                    2nd Unit Test 15%, and Annual Examination 50%. Unit Tests are
+                    taken out of 50 and converted to percentages.
+                </div>
+                <div class="signature-grid">
+                    <div class="signature-block">
+                        <div class="signature-space"></div>
+                        <div class="signature-line" id="signatureClassTeacher">Signature of Class Teacher</div>
+                    </div>
+                    <div class="signature-block">
+                        <div class="signature-space"></div>
+                        <div class="signature-line" id="signaturePrincipal">Signature of Principal</div>
+                    </div>
+                    <div class="signature-block">
+                        <div class="signature-space"></div>
+                        <div class="signature-line" id="signatureGuardian">Signature of Guardian</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+const SCHOOL_CONFIG = {
+    bokakhat: {
+        name: "Bokakhat Jatiya Bidyalaya",
+        nameAs: "বোকাখাত জাতীয় বিদ্যালয়",
+        place: "Bokakhat, Assam",
+        placeAs: "বোকাখাত, অসম",
+        logo: "../../assets/images/SCHOOLS/s1l.png",
+        signature: "../../assets/images/SCHOOLS/s1s.png"
+    },
+    brahmaputra: {
+        name: "Brahmaputra Jatiya Bidyalaya",
+        nameAs: "ব্ৰহ্মপুত্ৰ জাতীয় বিদ্যালয়",
+        place: "Rongagora, Assam",
+        placeAs: "ৰঙাগড়া, অসম",
+        logo: "../../assets/images/SCHOOLS/s2l.png",
+        signature: "../../assets/images/SCHOOLS/s2s.png"
+    },
+    mohuramukh: {
+        name: "Mohuramukh Jatiya Bidyalaya",
+        nameAs: "মহুৰামুখ জাতীয় বিদ্যালয়",
+        place: "Mohuramukh, Assam",
+        placeAs: "মহুৰামুখ, অসম",
+        logo: "../../assets/images/SCHOOLS/s3l.jpg",
+        signature: "../../assets/images/SCHOOLS/S3s.jpeg"
+    }
+};
+
+const PREVIEW_TEXT = {
+    en: {
+        sheetTitle: "Marksheet",
+        name: "Name",
+        className: "Class",
+        roll: "Roll No.",
+        academicYear: "Academic Year",
+        date: "Date",
+        subject: "Subject",
+        unit1: "1st Unit Test",
+        halfYearly: "Half Yearly",
+        unit2: "2nd Unit Test",
+        annual: "Annual",
+        totalMarks: "Total Marks",
+        grade: "Grade",
+        grandTotal: "Grand Total",
+        percentage: "Percentage",
+        result: "Result",
+        footerNote: "The final score is calculated from Unit Test 15%, Half Yearly 20%, 2nd Unit Test 15%, and Annual Examination 50%. Unit Tests are taken out of 50 and converted to percentages.",
+        signatureClassTeacher: "Signature of Class Teacher",
+        signatureGuardian: "Signature of Guardian",
+        signaturePrincipal: "Signature of Principal",
+        pass: "Pass",
+        needsImprovement: "Needs Improvement",
+        noSubjects: "No subjects selected"
+    },
+    as: {
+        sheetTitle: "নম্বৰপত্ৰ",
+        name: "নাম",
+        className: "শ্ৰেণী",
+        roll: "ৰোল নং",
+        academicYear: "শিক্ষাবৰ্ষ",
+        date: "তাৰিখ",
+        subject: "বিষয়",
+        unit1: "১ম গোট",
+        halfYearly: "ছয়মাহিলি",
+        unit2: "২য় গোট",
+        annual: "বাৰ্ষিক",
+        totalMarks: "মুঠ নম্বৰ",
+        grade: "গ্ৰেড",
+        grandTotal: "সৰ্বমুঠ",
+        percentage: "শতাংশ",
+        result: "ফলাফল",
+        footerNote: "চূড়ান্ত নম্বৰ ১ম গোট ১৫%, ছয়মাহিলি ২০%, ২য় গোট ১৫%, আৰু বাৰ্ষিক পৰীক্ষা ৫০% ৰ ভিত্তিত গণনা কৰা হয়। ১ম আৰু ২য় গোটৰ পৰীক্ষা ৫০ নম্বৰৰ ভিতৰত লোৱা হয় আৰু শতাংশলৈ ৰূপান্তৰ কৰা হয়।",
+        signatureClassTeacher: "শ্ৰেণী শিক্ষক/শিক্ষয়িত্ৰীৰ চহী",
+        signatureGuardian: "অভিভাৱকৰ চহী",
+        signaturePrincipal: "অধ্যক্ষৰ চহী",
+        pass: "উত্তীৰ্ণ",
+        needsImprovement: "উন্নতিৰ প্ৰয়োজন",
+        noSubjects: "কোনো বিষয় নিৰ্বাচিত হোৱা নাই"
+    }
+};
+
+const ASSAMESE_SUBJECTS = {
+    Assamese: "অসমীয়া",
+    English: "ইংৰাজী",
+    Mathematics: "গণিত",
+    "Environmental Studies": "পৰিৱেশ অধ্যয়ন",
+    "General Knowledge": "সাধাৰণ জ্ঞান",
+    Science: "বিজ্ঞান",
+    "General Science": "সাধাৰণ বিজ্ঞান",
+    "Social Science": "সমাজ বিজ্ঞান",
+    Hindi: "হিন্দী",
+    Computer: "কম্পিউটাৰ",
+    "Computer Science": "কম্পিউটাৰ বিজ্ঞান",
+    "General Mathematics": "সাধাৰণ গণিত"
+};
+
+const ASSAMESE_CLASS_NAMES = {
+    "Class I": "১ম শ্রেণী",
+    "Class II": "২য় শ্রেণী",
+    "Class III": "৩য় শ্রেণী",
+    "Class IV": "৪র্থ শ্রেণী"
+};
+
+const EXAMS = [
+    { key: "unit1", label: "Unit Test", weight: 15, maxMarks: 50 },
+    { key: "halfYearly", label: "Half Yearly", weight: 20, maxMarks: 100 },
+    { key: "unit2", label: "2nd Unit Test", weight: 15, maxMarks: 50 },
+    { key: "annual", label: "Annual", weight: 50, maxMarks: 100 }
+];
+
+const DEFAULT_SUBJECTS = {
+    "Class I": ["Assamese", "English", "Mathematics", "Environmental Studies", "General Knowledge"],
+    "Class II": ["Assamese", "English", "Mathematics", "Environmental Studies", "General Knowledge"],
+    "Class III": ["Assamese", "English", "Mathematics", "Environmental Studies", "General Knowledge"],
+    "Class IV": ["Assamese", "English", "Mathematics", "Science", "Social Science", "General Knowledge"],
+    "Class V": ["Assamese", "English", "Mathematics", "Science", "Social Science", "General Knowledge"],
+    "Class VI": ["Assamese", "English", "Mathematics", "General Science", "Social Science", "Hindi", "Computer"],
+    "Class VII": ["Assamese", "English", "Mathematics", "General Science", "Social Science", "Hindi", "Computer"],
+    "Class VIII": ["Assamese", "English", "Mathematics", "General Science", "Social Science", "Hindi", "Computer"],
+    "Class IX": ["Assamese", "English", "General Mathematics", "General Science", "Social Science", "Hindi", "Computer Science"],
+    "Class X": ["Assamese", "English", "General Mathematics", "General Science", "Social Science", "Hindi", "Computer Science"]
+};
+
+const MARKSHEET_CLASSES = [
+    "ANKUR", "HUPAN", "KUHI", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+    "XI-SCIENCE", "XI-ARTS", "XI-COMMERCE", "XII-SCIENCE", "XII-ARTS", "XII-COMMERCE"
+];
+
+const STORAGE_KEY = "prayasMarksheetSubjectConfigV1";
+const CLASS_TRANSLATION_STORAGE_KEY = "prayasMarksheetClassTranslationConfigV1";
+const ADMIN_SESSION_KEY = "prayasSchoolAdminSessionV1";
+const AUTHORIZED_ADMINS = {
+    SUPERADMIN: { role: "superadmin", school: "", displayName: "Super Admin" },
+    BOKAKHATADMIN: { role: "school-admin", school: "bokakhat", displayName: "Bokakhat Admin" },
+    MOHURAMUKHADMIN: { role: "school-admin", school: "mohuramukh", displayName: "Mohuramukh Admin" },
+    BRAHMAPUTRAADMIN: { role: "school-admin", school: "brahmaputra", displayName: "Brahmaputra Admin" },
+    BRAGHMAPUTRAADMIN: { role: "school-admin", school: "brahmaputra", displayName: "Brahmaputra Admin" }
+};
+let subjectConfig = {};
+let classTranslationConfig = {};
+let currentAdminSession = null;
+const STUDENT_SHEETS = {
+    bokakhat: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS_sE3_xu9yygPS3kMtL8jxfoMxNBrgE9Jva8uPf3AJsvgR1nY1wd_GGVF-1dG4A7oQiJzr3J1VSfV2/pub?gid=913320722&single=true&output=csv",
+    brahmaputra: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnsSrQcl2zaBoUJmEMCt-nfXb9cOySewd8NJVOrx3T2LZmcXLIVjNeawXx60wjqMw6xH5pBwfGeMFE/pub?gid=1463196399&single=true&output=csv",
+    mohuramukh: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS0porGZNVIhGUQQgzSOmXvii8_hRA-PsWXJ5SiuL7i427xAK3qFglB9oZjpp12HgQlA1zOF2hwWCT2/pub?gid=0&single=true&output=csv"
+};
+const PAYMENT_HISTORY_SHEETS = {
+    bokakhat: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS_sE3_xu9yygPS3kMtL8jxfoMxNBrgE9Jva8uPf3AJsvgR1nY1wd_GGVF-1dG4A7oQiJzr3J1VSfV2/pub?gid=1023911052&single=true&output=csv",
+    brahmaputra: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnsSrQcl2zaBoUJmEMCt-nfXb9cOySewd8NJVOrx3T2LZmcXLIVjNeawXx60wjqMw6xH5pBwfGeMFE/pub?gid=445482828&single=true&output=csv",
+    mohuramukh: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS0porGZNVIhGUQQgzSOmXvii8_hRA-PsWXJ5SiuL7i427xAK3qFglB9oZjpp12HgQlA1zOF2hwWCT2/pub?gid=137449016&single=true&output=csv"
+};
+const STUDENT_FIELD_ALIASES = {
+    admissionDate: ["ADMISSIONDATE", "ADMISSION DATE"],
+    name: ["NAME", "STUDENTNAME", "FULLNAME"],
+    className: ["CLASS", "CLASSNAME"],
+    rollNumber: ["ROLLNUMBER", "ROLLNO", "ROLL"],
+    dateOfBirth: ["DATEOFBIRTH", "DOB"],
+    admissionPaymentVerified: ["ADMISSIONPAYMENTVERIFIED", "ADMISSIONPAYMENTVARIFIED"]
+};
+const PAYMENT_FIELD_ALIASES = {
+    paymentDate: ["TIMESTAMP", "PAYMENTDATE", "DATE"],
+    name: ["FULLNAME", "STUDENTNAME", "NAME"],
+    rollNumber: ["ROLLNUMBER", "ROLLNO", "ROLL", "ROLLNUMBERNOTREQUREDFORADDMISIONFEE", "ROLLNUMBERNOTREQUIREDFORADMISSIONFEE"],
+    className: ["CLASS", "CLASSNAME"],
+    paymentMonth: ["FEEMONTH", "PAYMENTMONTH", "PAIDMONTH", "MONTH"],
+    feeType: ["FEETYPE", "PAYMENTTYPE", "TYPE", "FEE"],
+    paymentAmount: ["PAYMENTAMOUNT", "AMOUNT", "FEEAMOUNT"],
+    paymentReference: ["PAYMENTUTRREFERENCENUMBER", "UTRREFERENCENUMBER", "REFERENCENUMBER", "PAYMENTREFERENCE", "TRANSACTIONID", "UTR"],
+    paymentVerify: ["PAYMENTVERIFY", "PAYMENTVERIFIED", "VERIFIED", "VARIFIED", "VERIFY", "VERIFICATION"],
+    studentVerify: ["STUDENTVERIFY", "STUDENTVERIFIED"]
+};
+let studentRows = [];
+let studentFieldIndexes = {};
+let paymentRows = [];
+let paymentFieldIndexes = {};
+let studentSearchActive = false;
+
+function $(id) {
+    return document.getElementById(id);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[character];
+    });
+}
+
+function compactHeader(value) {
+    return String(value || "").replace(/^\uFEFF/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function parseStudentCSV(csvText) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let insideQuotes = false;
+    for (let index = 0; index < csvText.length; index += 1) {
+        const character = csvText[index];
+        const nextCharacter = csvText[index + 1];
+        if (character === '"') {
+            if (insideQuotes && nextCharacter === '"') {
+                field += '"';
+                index += 1;
+            } else {
+                insideQuotes = !insideQuotes;
+            }
+        } else if (character === "," && !insideQuotes) {
+            row.push(field.trim());
+            field = "";
+        } else if ((character === "\n" || character === "\r") && !insideQuotes) {
+            if (character === "\r" && nextCharacter === "\n") index += 1;
+            row.push(field.trim());
+            if (row.some((cell) => cell)) rows.push(row);
+            row = [];
+            field = "";
+        } else {
+            field += character;
+        }
+    }
+    row.push(field.trim());
+    if (row.some((cell) => cell)) rows.push(row);
+    return rows;
+}
+
+function studentCell(row, fieldName) {
+    const index = studentFieldIndexes[fieldName];
+    return index === undefined || index < 0 ? "" : String(row[index] || "").trim();
+}
+
+function normalizeStudentRow(row) {
+    return {
+        admissionDate: studentCell(row, "admissionDate"),
+        name: studentCell(row, "name"),
+        className: studentCell(row, "className"),
+        rollNumber: studentCell(row, "rollNumber"),
+        dateOfBirth: studentCell(row, "dateOfBirth"),
+        admissionPaymentVerified: studentCell(row, "admissionPaymentVerified").toUpperCase() === "Y"
+    };
+}
+
+function paymentCell(row, fieldName) {
+    const index = paymentFieldIndexes[fieldName];
+    return index === undefined || index < 0 ? "" : String(row[index] || "").trim();
+}
+
+function isSheetError(value) {
+    return /^#(?:REF!|N\/A|VALUE!|NAME\?|DIV\/0!|ERROR!?)$/i.test(String(value || "").trim());
+}
+
+function monthLabelFromValue(value) {
+    const key = monthKey(value);
+    if (!key) return "";
+    const [year, month] = key.split("-").map(Number);
+    if (!year || !month || month < 1 || month > 12) return "";
+    return new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+}
+
+function normalizePaymentRow(row) {
+    const paymentDate = paymentCell(row, "paymentDate");
+    const sheetMonth = paymentCell(row, "paymentMonth");
+    return {
+        paymentDate,
+        name: paymentCell(row, "name"),
+        rollNumber: paymentCell(row, "rollNumber"),
+        className: paymentCell(row, "className"),
+        paymentMonth: isSheetError(sheetMonth) || !sheetMonth ? monthLabelFromValue(paymentDate) : sheetMonth,
+        feeType: paymentCell(row, "feeType"),
+        paymentAmount: paymentCell(row, "paymentAmount"),
+        paymentReference: paymentCell(row, "paymentReference"),
+        paymentVerified: paymentCell(row, "paymentVerify").toUpperCase() === "Y",
+        studentVerified: paymentCell(row, "studentVerify").toUpperCase() === "Y"
+    };
+}
+
+function monthKey(value, fallbackYear = new Date().getFullYear()) {
+    const text = normalizeStudentSearch(value);
+    if (!text) return "";
+    const yearFirst = text.match(/\b(20\d{2})[-/. ](\d{1,2})\b/);
+    if (yearFirst) return `${yearFirst[1]}-${String(Number(yearFirst[2])).padStart(2, "0")}`;
+    const monthFirst = text.match(/\b(\d{1,2})[-/. ](20\d{2})\b/);
+    if (monthFirst) return `${monthFirst[2]}-${String(Number(monthFirst[1])).padStart(2, "0")}`;
+    const shortDate = text.match(/\b(\d{1,2})[-/. ]\d{1,2}[-/. ](\d{2}|20\d{2})\b/);
+    if (shortDate) {
+        const year = shortDate[2].length === 2 ? `20${shortDate[2]}` : shortDate[2];
+        return `${year}-${String(Number(shortDate[1])).padStart(2, "0")}`;
+    }
+    const monthNames = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+    const named = text.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b[^\d]*(20\d{2})/i);
+    if (named) return `${named[2]}-${String(monthNames.indexOf(named[1].toLowerCase()) + 1).padStart(2, "0")}`;
+    const monthOnly = text.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/i);
+    if (monthOnly) return `${fallbackYear}-${String(monthNames.indexOf(monthOnly[1].toLowerCase()) + 1).padStart(2, "0")}`;
+    return "";
+}
+
+function monthRange(start, end) {
+    const months = [];
+    const cursor = new Date(start.getFullYear(), start.getMonth(), 1);
+    const last = new Date(end.getFullYear(), end.getMonth(), 1);
+    while (cursor <= last) {
+        months.push(`${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}`);
+        cursor.setMonth(cursor.getMonth() + 1);
+    }
+    return months;
+}
+
+function isAdmissionFee(row) {
+    const type = normalizeStudentSearch(row.feeType);
+    return type.includes("admission") || type.includes("yearly");
+}
+
+function isMonthlyFee(row) {
+    return normalizeStudentSearch(row.feeType).includes("monthly");
+}
+
+function paymentMatchesStudent(payment, student) {
+    return payment.paymentVerified && payment.studentVerified &&
+        normalizeStudentSearch(payment.name) === normalizeStudentSearch(student.name) &&
+        classIdentity(payment.className) === classIdentity(student.className) &&
+        normalizeStudentSearch(payment.rollNumber) === normalizeStudentSearch(student.rollNumber);
+}
+
+function hasCompletePayment(student) {
+    const payments = paymentRows.filter((payment) => paymentMatchesStudent(payment, student));
+    const admissionPaid = student.admissionPaymentVerified || payments.some(isAdmissionFee);
+    if (!admissionPaid) return false;
+    const today = new Date();
+    const admissionMonth = monthKey(student.admissionDate);
+    const start = admissionMonth ? new Date(`${admissionMonth}-01T00:00:00`) : new Date(today.getFullYear(), 0, 1);
+    const paidMonths = new Set(payments.filter(isMonthlyFee).map((payment) => {
+        const paymentYear = monthKey(payment.paymentDate)?.slice(0, 4) || today.getFullYear();
+        return monthKey(payment.paymentMonth, paymentYear);
+    }).filter(Boolean));
+    return monthRange(start, today).every((month) => paidMonths.has(month));
+}
+
+function normalizeStudentSearch(value) {
+    return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function classIdentity(className) {
+    return normalizeStudentSearch(className).replace(/^class\s+/, "");
+}
+
+function studentMatches(value, filter) {
+    const normalizedFilter = normalizeStudentSearch(filter);
+    return !normalizedFilter || normalizeStudentSearch(value).includes(normalizedFilter);
+}
+
+function setStudentSourceStatus(message, type) {
+    const status = $("studentSourceStatus");
+    if (!status) return;
+    status.textContent = message;
+    status.className = `student-source-status${type ? ` ${type}` : ""}`;
+}
+
+function renderStudentOptions(rows) {
+    const matches = $("studentMatches");
+    if (!studentSearchActive) {
+        matches.innerHTML = "";
+        return;
+    }
+    if (!rows.length) {
+        matches.innerHTML = '<div class="empty-message">No related student profiles found.</div>';
+        setStudentSourceStatus("No matching students found.");
+        return;
+    }
+
+    const nameFilter = normalizeStudentSearch($("studentName").value);
+    const rollFilter = normalizeStudentSearch($("rollNumber").value);
+    const rankedRows = rows.slice().sort((a, b) => {
+        const score = (row) => {
+            let value = 0;
+            if (nameFilter && normalizeStudentSearch(row.name) === nameFilter) value += 100;
+            else if (nameFilter && normalizeStudentSearch(row.name).startsWith(nameFilter)) value += 50;
+            if (rollFilter && normalizeStudentSearch(row.rollNumber) === rollFilter) value += 100;
+            else if (rollFilter && normalizeStudentSearch(row.rollNumber).startsWith(rollFilter)) value += 50;
+            return value;
+        };
+        return score(b) - score(a) || row.name.localeCompare(a.name);
+    });
+
+    matches.innerHTML = rankedRows.map((row) => `
+        <button class="student-match" type="button" data-student-index="${row.index}">
+            ${row.paymentComplete ? '<span class="student-match-dot" title="Admission and monthly fees paid through today">●</span>' : ''}
+            <span class="student-match-copy">
+                <span class="student-match-name">${escapeHTML(row.name || "Unnamed student")}</span>
+                <span class="student-match-meta">Roll ${escapeHTML(row.rollNumber || "-")} · ${escapeHTML(row.className || "Class unavailable")} · DOB ${escapeHTML(row.dateOfBirth || "-")}</span>
+            </span>
+        </button>
+    `).join("");
+    matches.querySelectorAll("[data-student-index]").forEach((button) => {
+        button.addEventListener("click", () => selectStudentFromDropdown(button.dataset.studentIndex));
+    });
+    setStudentSourceStatus(rows.length ? `${rows.length} matching student${rows.length === 1 ? "" : "s"} found.` : "No matching students found.");
+}
+
+function applyStudentFilters() {
+    const classFilter = $("classSelect").value;
+    const rollFilter = $("rollNumber").value;
+    const nameFilter = $("studentName").value;
+    const rows = studentRows.filter((row, index) => {
+        row.index = index;
+        return (!classFilter || classIdentity(row.className) === classIdentity(classFilter)) &&
+            studentMatches(row.rollNumber, rollFilter) &&
+            studentMatches(row.name, nameFilter);
+    });
+    renderStudentOptions(rows);
+}
+
+function selectStudentFromDropdown(value) {
+    const row = value ? studentRows[Number(value)] : null;
+    if (!row) return;
+    $("studentName").value = row.name;
+    $("rollNumber").value = row.rollNumber;
+    const matchingClass = getClassNames().find((className) => classIdentity(className) === classIdentity(row.className));
+    if (matchingClass) {
+        populateClassSelect(matchingClass);
+        syncSubjectEditor();
+        renderMarksEntry();
+    }
+    renderStudentPaymentDetails(row);
+    updatePreview();
+}
+
+function renderStudentPaymentDetails(student) {
+    const container = $("studentPaymentDetails");
+    if (!container) return;
+    if (!student) {
+        container.innerHTML = '<h3>Selected Student Payments</h3><p class="empty-message">Select a student profile to view payment details.</p>';
+        return;
+    }
+
+    const payments = paymentRows.filter((payment) => (
+        normalizeStudentSearch(payment.name) === normalizeStudentSearch(student.name) &&
+        classIdentity(payment.className) === classIdentity(student.className) &&
+        normalizeStudentSearch(payment.rollNumber) === normalizeStudentSearch(student.rollNumber)
+    ));
+    if (!payments.length) {
+        container.innerHTML = '<h3>Selected Student Payments</h3><p class="empty-message">No payment records found for this student.</p>';
+        return;
+    }
+
+    container.innerHTML = `
+        <h3>Selected Student Payments</h3>
+        <div class="student-payment-table-wrap">
+            <table class="student-payment-table">
+                <thead><tr><th>Month</th><th>Fee Type</th><th>Amount</th><th>Verification</th><th>UTR / Reference</th><th>Date</th></tr></thead>
+                <tbody>${payments.map((payment) => {
+                    const verified = payment.paymentVerified && payment.studentVerified;
+                    const paymentLabel = payment.paymentVerified ? "Payment verified" : "Payment pending";
+                    const studentLabel = payment.studentVerified ? "Student verified" : "Student pending";
+                    return `<tr>
+                        <td>${escapeHTML(payment.paymentMonth || "-")}</td>
+                        <td>${escapeHTML(payment.feeType || "-")}</td>
+                        <td>${escapeHTML(payment.paymentAmount || "-")}</td>
+                        <td class="${verified ? "payment-status-verified" : "payment-status-pending"}">${verified ? "Verified" : `${paymentLabel}; ${studentLabel}`}</td>
+                        <td>${escapeHTML(payment.paymentReference || "-")}</td>
+                        <td>${escapeHTML(payment.paymentDate || "-")}</td>
+                    </tr>`;
+                }).join("")}</tbody>
+            </table>
+        </div>`;
+}
+
+async function loadStudentsForSchool() {
+    const schoolKey = $("schoolSelect").value;
+    const url = STUDENT_SHEETS[schoolKey];
+    studentRows = [];
+    studentSearchActive = false;
+    $("studentName").value = "";
+    $("rollNumber").value = "";
+    populateRollNumberSelect([]);
+    renderStudentPaymentDetails(null);
+    renderStudentOptions([]);
+    setStudentSourceStatus("Loading students...");
+    if (!url) return;
+    try {
+        const response = await fetch(`${url}&_=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rows = parseStudentCSV(await response.text());
+        if (rows.length < 2) throw new Error("The students sheet has no records.");
+        const headers = {};
+        rows[0].forEach((header, index) => { headers[compactHeader(header)] = index; });
+        studentFieldIndexes = {};
+        Object.entries(STUDENT_FIELD_ALIASES).forEach(([fieldName, aliases]) => {
+            const match = aliases.map(compactHeader).find((alias) => Object.prototype.hasOwnProperty.call(headers, alias));
+            studentFieldIndexes[fieldName] = match === undefined ? -1 : headers[match];
+        });
+        studentRows = rows.slice(1).map(normalizeStudentRow).filter((row) => row.name || row.rollNumber);
+        populateRollNumberSelect(studentRows);
+        await loadPaymentRowsForSchool(schoolKey);
+        studentRows.forEach((row) => { row.paymentComplete = hasCompletePayment(row); });
+        populateClassSelect($("classSelect").value, studentRows.map((row) => row.className).filter(Boolean));
+        applyStudentFilters();
+    } catch (error) {
+        setStudentSourceStatus(`Unable to load students: ${error.message}`, "error");
+    }
+}
+
+async function loadPaymentRowsForSchool(schoolKey) {
+    paymentRows = [];
+    const url = PAYMENT_HISTORY_SHEETS[schoolKey];
+    if (!url) return;
+    try {
+        const response = await fetch(`${url}&_=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rows = parseStudentCSV(await response.text());
+        if (!rows.length) return;
+        const headers = {};
+        rows[0].forEach((header, index) => { headers[compactHeader(header)] = index; });
+        paymentFieldIndexes = {};
+        Object.entries(PAYMENT_FIELD_ALIASES).forEach(([fieldName, aliases]) => {
+            const match = aliases.map(compactHeader).find((alias) => Object.prototype.hasOwnProperty.call(headers, alias));
+            paymentFieldIndexes[fieldName] = match === undefined ? -1 : headers[match];
+        });
+        paymentRows = rows.slice(1).map(normalizePaymentRow);
+    } catch (error) {
+        console.warn("Payment status could not be loaded:", error);
+        setStudentSourceStatus("Students loaded; payment status is unavailable.", "error");
+    }
+}
+
+function cloneDefaults() {
+    return JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+}
+
+function normalizeSubjectRecord(subject) {
+    if (typeof subject === "string") {
+        const english = subject.trim();
+        return {
+            en: english,
+            as: ASSAMESE_SUBJECTS[english] || ""
+        };
+    }
+
+    const english = String(subject && (subject.en || subject.english || subject.name) || "").trim();
+    return {
+        en: english,
+        as: String(subject && (subject.as || subject.assamese) || ASSAMESE_SUBJECTS[english] || "").trim()
+    };
+}
+
+function normalizeSubjectConfig(config) {
+    const normalized = {};
+    Object.entries(config || {}).forEach(function(entry) {
+        const subjects = Array.isArray(entry[1])
+            ? entry[1].map(normalizeSubjectRecord).filter(function(subject) { return subject.en; })
+            : [];
+        normalized[entry[0]] = subjects;
+    });
+    return normalized;
+}
+
+function loadClassTranslations() {
+    classTranslationConfig = { ...ASSAMESE_CLASS_NAMES };
+    try {
+        const saved = JSON.parse(localStorage.getItem(CLASS_TRANSLATION_STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+            classTranslationConfig = { ...classTranslationConfig, ...saved };
+        }
+    } catch (error) {
+        // Keep the built-in translations when saved data is invalid.
+    }
+}
+
+function saveClassTranslations() {
+    localStorage.setItem(CLASS_TRANSLATION_STORAGE_KEY, JSON.stringify(classTranslationConfig));
+}
+
+function loadSubjectConfig() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object" && Object.keys(saved).length > 0) {
+            subjectConfig = normalizeSubjectConfig(saved);
+            loadClassTranslations();
+            saveSubjectConfig();
+            return;
+        }
+    } catch (error) {
+        subjectConfig = {};
+    }
+
+    subjectConfig = cloneDefaults();
+    subjectConfig = normalizeSubjectConfig(subjectConfig);
+    loadClassTranslations();
+    saveSubjectConfig();
+    saveClassTranslations();
+}
+
+function saveSubjectConfig() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(subjectConfig));
+}
+
+function readAdminSession() {
+    try {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.userId || !session.expiresAt) return null;
+
+        const admin = AUTHORIZED_ADMINS[String(session.userId).toUpperCase()];
+        if (!admin || Number(session.expiresAt) < Date.now()) {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+            return null;
+        }
+
+        return {
+            userId: String(session.userId).toUpperCase(),
+            displayName: admin.displayName,
+            role: admin.role,
+            school: admin.school
+        };
+    } catch (error) {
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+        return null;
+    }
+}
+
+function showAuthLock() {
+    $("authLock").hidden = false;
+    $("marksheetWorkspace").hidden = true;
+    $("adminBadge").hidden = true;
+    $("logoutButton").hidden = true;
+}
+
+function showAuthorizedWorkspace() {
+    $("authLock").hidden = true;
+    $("marksheetWorkspace").hidden = false;
+    $("adminBadge").textContent = `Logged in: ${currentAdminSession.displayName}`;
+    $("adminBadge").hidden = false;
+    $("logoutButton").hidden = false;
+}
+
+function requireAdminSession() {
+    currentAdminSession = readAdminSession();
+    if (!currentAdminSession) {
+        showAuthLock();
+        return false;
+    }
+
+    showAuthorizedWorkspace();
+    return true;
+}
+
+function logoutAdmin() {
+    localStorage.removeItem(ADMIN_SESSION_KEY);
+    window.location.href = "school.html";
+}
+
+function classSortValue(className) {
+    const roman = {
+        I: 1,
+        II: 2,
+        III: 3,
+        IV: 4,
+        V: 5,
+        VI: 6,
+        VII: 7,
+        VIII: 8,
+        IX: 9,
+        X: 10,
+        XI: 11,
+        XII: 12
+    };
+    const match = String(className).toUpperCase().match(/(?:CLASS\s+)?([IVX]+|\d+)/);
+    if (!match) return 999;
+    return roman[match[1]] || Number.parseInt(match[1], 10) || 999;
+}
+
+function getPreviewLanguage(className) {
+    const classNumber = classSortValue(className);
+    return classNumber >= 1 && classNumber <= 4 ? "as" : "en";
+}
+
+function setText(id, value) {
+    const element = $(id);
+    if (element) element.textContent = value;
+}
+
+function updateStaticPreviewText(language) {
+    const text = PREVIEW_TEXT[language] || PREVIEW_TEXT.en;
+
+    setText("sheetTitle", text.sheetTitle);
+    setText("labelName", text.name);
+    setText("labelClass", text.className);
+    setText("labelRoll", text.roll);
+    setText("labelAcademicYear", text.academicYear);
+    setText("labelDate", text.date);
+    setText("tableSubject", text.subject);
+    setText("tableUnit1", text.unit1);
+    setText("tableHalfYearly", text.halfYearly);
+    setText("tableUnit2", text.unit2);
+    setText("tableAnnual", text.annual);
+    setText("tableTotalMarks", text.totalMarks);
+    setText("tableGrade", text.grade);
+    setText("labelGrandTotal", text.grandTotal);
+    setText("labelPercentage", text.percentage);
+    setText("labelSummaryGrade", text.grade);
+    setText("labelResult", text.result);
+    setText("footerNote", text.footerNote);
+    setText("signatureClassTeacher", text.signatureClassTeacher);
+    setText("signaturePrincipal", text.signaturePrincipal);
+    setText("signatureGuardian", text.signatureGuardian);
+}
+
+function formatClassForPreview(className, language) {
+    if (language !== "as") return className;
+    return classTranslationConfig[className] || className;
+}
+
+function localizeSubject(subject, language) {
+    const record = normalizeSubjectRecord(subject);
+    if (language !== "as") return record.en;
+    return record.as || ASSAMESE_SUBJECTS[record.en] || record.en;
+}
+
+function getClassNames(extraClasses = []) {
+    const available = [...Object.keys(subjectConfig), ...extraClasses].filter(Boolean);
+    return MARKSHEET_CLASSES.map((className) => (
+        available.find((availableClass) => classIdentity(availableClass) === classIdentity(className)) || className
+    ));
+}
+
+function populateSchoolSelect() {
+    const allowedSchool = currentAdminSession && currentAdminSession.role !== "superadmin"
+        ? currentAdminSession.school
+        : "";
+    const schools = Object.entries(SCHOOL_CONFIG).filter(function(entry) {
+        return !allowedSchool || entry[0] === allowedSchool;
+    });
+
+    $("schoolSelect").innerHTML = schools.map(function(entry) {
+        return `<option value="${escapeHTML(entry[0])}">${escapeHTML(entry[1].name)}</option>`;
+    }).join("");
+
+    if (allowedSchool) {
+        $("schoolSelect").value = allowedSchool;
+        $("schoolSelect").disabled = true;
+    }
+}
+
+function populateRollNumberSelect(rows = []) {
+    const rollSelect = $("rollNumber");
+    rollSelect.innerHTML = '<option value="">Any roll number</option>';
+    const rollNumbers = [...new Set(rows.map((row) => String(row.rollNumber || "").trim()).filter(Boolean))]
+        .sort((a, b) => (Number(a) - Number(b)) || a.localeCompare(b, undefined, { numeric: true }));
+    rollNumbers.forEach((rollNumber) => {
+        rollSelect.insertAdjacentHTML("beforeend", `<option value="${escapeHTML(rollNumber)}">${escapeHTML(rollNumber)}</option>`);
+    });
+}
+
+function populateClassSelect(selectedClass, extraClasses = []) {
+    const classes = getClassNames(extraClasses);
+    $("classSelect").innerHTML = '<option value="">All classes / select class</option>' + classes.map(function(className) {
+        return `<option value="${escapeHTML(className)}">${escapeHTML(classIdentity(className).replace(/^class\s+/, "").toUpperCase())}</option>`;
+    }).join("");
+
+    if (selectedClass && classes.includes(selectedClass)) {
+        $("classSelect").value = selectedClass;
+    }
+
+    if (!classes.length) {
+        $("classSelect").innerHTML = '<option value="">No class added</option>';
+    }
+}
+
+function syncSubjectEditor() {
+    const className = $("classSelect").value;
+    const language = getPreviewLanguage(className);
+    $("setupClassName").value = className;
+    $("setupClassName").dataset.originalClassName = className;
+    $("setupClassNameAssamese").value = classTranslationConfig[className] || "";
+    $("subjectsInput").value = (subjectConfig[className] || []).map(function(subject) {
+        const record = normalizeSubjectRecord(subject);
+        const assamese = record.as || ASSAMESE_SUBJECTS[record.en] || "";
+        return `${record.en} | ${assamese}`;
+    }).join("\n");
+}
+
+function parseSubjects(text) {
+    const seen = new Set();
+    return String(text || "")
+        .split(/\n|,/)
+        .map(function(subject) {
+            const parts = subject.split("|");
+            return normalizeSubjectRecord({
+                en: parts[0],
+                as: parts.slice(1).join("|")
+            });
+        })
+        .filter(function(subject) {
+            const key = subject.en.toLowerCase();
+            if (!subject.en || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+}
+
+function renderMarksEntry() {
+    const className = $("classSelect").value;
+    const language = getPreviewLanguage(className);
+    const subjects = subjectConfig[className] || [];
+
+    if (!subjects.length) {
+        $("marksEntryWrap").innerHTML = '<div class="empty-message">Save subjects for this class first.</div>';
+        updatePreview();
+        return;
+    }
+
+    const headerCells = EXAMS.map(function(exam) {
+        const maxLabel = exam.maxMarks === 50 ? ` / ${exam.maxMarks}` : "";
+        return `<th>${escapeHTML(exam.label)} (${exam.weight}%${maxLabel})</th>`;
+    }).join("");
+
+    const rows = subjects.map(function(subject, index) {
+        const inputs = EXAMS.map(function(exam) {
+            const subjectLabel = localizeSubject(subject, language);
+            return `
+                <td>
+                    <input type="number" min="0" max="${exam.maxMarks}" step="0.01"
+                        data-subject-index="${index}" data-exam="${escapeHTML(exam.key)}"
+                        aria-label="${escapeHTML(subjectLabel)} ${escapeHTML(exam.label)} marks">
+                </td>
+            `;
+        }).join("");
+
+        return `
+            <tr>
+                <td class="subject-cell">${escapeHTML(localizeSubject(subject, language))}</td>
+                ${inputs}
+            </tr>
+        `;
+    }).join("");
+
+    $("marksEntryWrap").innerHTML = `
+        <table class="marks-input-table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    ${headerCells}
+                </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+        </table>
+    `;
+
+    $("marksEntryWrap").querySelectorAll("input").forEach(function(input) {
+        input.addEventListener("input", updatePreview);
+    });
+
+    updatePreview();
+}
+
+function numericInputValue(subjectIndex, examKey) {
+    const input = document.querySelector(`[data-subject-index="${subjectIndex}"][data-exam="${examKey}"]`);
+    if (!input) return 0;
+    const value = Number.parseFloat(input.value);
+    if (!Number.isFinite(value)) return 0;
+    const exam = EXAMS.find(function(item) { return item.key === examKey; });
+    const maximum = exam ? exam.maxMarks : 100;
+    return Math.min(maximum, Math.max(0, value));
+}
+
+function formatNumber(value) {
+    if (!Number.isFinite(value)) return "0";
+    return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+function gradeFor(value) {
+    if (value >= 90) return "A+";
+    if (value >= 80) return "A";
+    if (value >= 70) return "B+";
+    if (value >= 60) return "B";
+    if (value >= 50) return "C+";
+    if (value >= 40) return "C";
+    if (value >= 30) return "D";
+    return "E";
+}
+
+function formatDate(value) {
+    if (!value) return "";
+    const parts = value.split("-");
+    if (parts.length !== 3) return value;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function calculateSubjectTotal(subjectIndex) {
+    return EXAMS.reduce(function(total, exam) {
+        const mark = numericInputValue(subjectIndex, exam.key);
+        const percentage = (mark / exam.maxMarks) * 100;
+        return total + percentage * (exam.weight / 100);
+    }, 0);
+}
+
+function formatExamDisplay(subjectIndex, exam) {
+    const mark = numericInputValue(subjectIndex, exam.key);
+    return formatNumber(mark);
+}
+
+function updateSchoolPreview(language) {
+    const config = SCHOOL_CONFIG[$("schoolSelect").value] || SCHOOL_CONFIG.bokakhat;
+    const schoolName = language === "as" ? config.nameAs : config.name;
+    const schoolPlace = language === "as" ? config.placeAs : config.place;
+
+    $("sheetLogo").src = config.logo;
+    $("sheetLogo").alt = language === "as" ? `${schoolName} লোগো` : `${schoolName} logo`;
+    $("sheetSchoolName").textContent = schoolName;
+    $("sheetSchoolPlace").textContent = schoolPlace;
+}
+
+function updatePreview() {
+    const className = $("classSelect").value;
+    const language = getPreviewLanguage(className);
+    const subjects = subjectConfig[className] || [];
+    const studentName = $("studentName").value.trim();
+    const rollNumber = $("rollNumber").value.trim();
+    const academicYearValue = $("academicYear").value;
+    const academicYear = academicYearValue ? `${academicYearValue}-${Number(academicYearValue) + 1}` : "";
+    const issueDate = formatDate($("issueDate").value);
+
+    updateStaticPreviewText(language);
+    updateSchoolPreview(language);
+
+    $("sheetStudentName").textContent = studentName || "\u2014";
+    $("sheetClassName").textContent = className ? formatClassForPreview(className, language) : "\u2014";
+    $("sheetRollNumber").textContent = rollNumber || "\u2014";
+    $("sheetAcademicYear").textContent = academicYear || "\u2014";
+    $("sheetDate").textContent = issueDate || "\u2014";
+
+    let grandTotal = 0;
+    let allPassed = subjects.length > 0;
+
+    $("resultBody").innerHTML = subjects.map(function(subject, index) {
+        const examCells = EXAMS.map(function(exam) {
+            return `<td>${formatExamDisplay(index, exam)}</td>`;
+        }).join("");
+        const finalTotal = calculateSubjectTotal(index);
+        const grade = gradeFor(finalTotal);
+        grandTotal += finalTotal;
+        if (finalTotal < 30) allPassed = false;
+
+        return `
+            <tr>
+                <td class="subject-result">${escapeHTML(localizeSubject(subject, language))}</td>
+                ${examCells}
+                <td>${formatNumber(finalTotal)}</td>
+                <td>${grade}</td>
+            </tr>
+        `;
+    }).join("");
+
+    if (!subjects.length) {
+        $("resultBody").innerHTML = `<tr><td colspan="7">${escapeHTML((PREVIEW_TEXT[language] || PREVIEW_TEXT.en).noSubjects)}</td></tr>`;
+    }
+
+    const maximum = subjects.length * 100;
+    const percentage = maximum ? (grandTotal / maximum) * 100 : 0;
+    $("summaryTotal").textContent = `${formatNumber(grandTotal)}/${maximum}`;
+    $("summaryPercent").textContent = `${formatNumber(percentage)}%`;
+    $("summaryGrade").textContent = maximum ? gradeFor(percentage) : "-";
+    $("summaryResult").textContent = maximum
+        ? (allPassed && percentage >= 30
+            ? (PREVIEW_TEXT[language] || PREVIEW_TEXT.en).pass
+            : (PREVIEW_TEXT[language] || PREVIEW_TEXT.en).needsImprovement)
+        : "-";
+}
+
+function saveSubjectsForClass() {
+    const className = $("setupClassName").value.trim();
+    const originalClassName = $("setupClassName").dataset.originalClassName || "";
+    const classNameAssamese = $("setupClassNameAssamese").value.trim();
+    const subjects = parseSubjects($("subjectsInput").value);
+
+    if (!className) {
+        alert("Please enter a class name.");
+        return;
+    }
+
+    if (!subjects.length) {
+        alert("Please enter at least one subject.");
+        return;
+    }
+
+    if (originalClassName && originalClassName !== className && subjectConfig[originalClassName]) {
+        delete subjectConfig[originalClassName];
+        delete classTranslationConfig[originalClassName];
+    }
+
+    subjectConfig[className] = subjects;
+    if (classNameAssamese) {
+        classTranslationConfig[className] = classNameAssamese;
+    } else if (!classTranslationConfig[className]) {
+        classTranslationConfig[className] = ASSAMESE_CLASS_NAMES[className] || "";
+    }
+    saveSubjectConfig();
+    saveClassTranslations();
+    populateClassSelect(className);
+    $("setupClassName").dataset.originalClassName = className;
+    renderMarksEntry();
+    updatePreview();
+}
+
+function deleteSelectedClass() {
+    const className = $("setupClassName").value.trim() || $("classSelect").value;
+    if (!className || !subjectConfig[className]) return;
+    if (!confirm(`Delete subjects for ${className}?`)) return;
+
+    delete subjectConfig[className];
+    delete classTranslationConfig[className];
+    saveSubjectConfig();
+    saveClassTranslations();
+    populateClassSelect();
+    syncSubjectEditor();
+    renderMarksEntry();
+}
+
+function resetDefaultSubjects() {
+    if (!confirm("Reset all class subjects to defaults?")) return;
+    subjectConfig = normalizeSubjectConfig(cloneDefaults());
+    classTranslationConfig = { ...ASSAMESE_CLASS_NAMES };
+    saveSubjectConfig();
+    saveClassTranslations();
+    populateClassSelect("");
+    syncSubjectEditor();
+    renderMarksEntry();
+}
+
+function clearMarks() {
+    document.querySelectorAll("#marksEntryWrap input").forEach(function(input) {
+        input.value = "";
+    });
+    updatePreview();
+}
+
+function setDefaultDateAndYear() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    $("issueDate").value = `${year}-${month}-${day}`;
+    $("academicYear").value = String(year);
+}
+
+function populateAcademicYearSelect() {
+    const yearSelect = $("academicYear");
+    const currentYear = new Date().getFullYear();
+    yearSelect.innerHTML = '<option value="">Select year</option>';
+    for (let year = currentYear - 5; year <= currentYear + 5; year += 1) {
+        yearSelect.insertAdjacentHTML("beforeend", `<option value="${year}">${year}-${year + 1}</option>`);
+    }
+}
+
+function bindEvents() {
+    ["academicYear", "issueDate"].forEach(function(id) {
+        $(id).addEventListener("input", updatePreview);
+        $(id).addEventListener("change", updatePreview);
+    });
+
+    $("schoolSelect").addEventListener("change", function() {
+        updatePreview();
+        loadStudentsForSchool();
+    });
+
+    $("studentName").addEventListener("input", function() {
+        $("rollNumber").value = "";
+        studentSearchActive = Boolean(normalizeStudentSearch(this.value));
+        renderStudentPaymentDetails(null);
+        applyStudentFilters();
+    });
+    $("rollNumber").addEventListener("change", function() {
+        studentSearchActive = Boolean(this.value);
+        applyStudentFilters();
+    });
+
+    $("classSelect").addEventListener("change", function() {
+        studentSearchActive = Boolean(this.value);
+        syncSubjectEditor();
+        renderMarksEntry();
+        applyStudentFilters();
+    });
+
+    $("saveSubjectsButton").addEventListener("click", saveSubjectsForClass);
+    $("deleteClassButton").addEventListener("click", deleteSelectedClass);
+    $("resetSubjectsButton").addEventListener("click", resetDefaultSubjects);
+    $("clearMarksButton").addEventListener("click", clearMarks);
+    $("logoutButton").addEventListener("click", logoutAdmin);
+    $("printButton").addEventListener("click", function() {
+        updatePreview();
+        window.print();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    if (!requireAdminSession()) return;
+
+    loadSubjectConfig();
+    populateSchoolSelect();
+    populateClassSelect("");
+    populateRollNumberSelect();
+    populateAcademicYearSelect();
+    setDefaultDateAndYear();
+    syncSubjectEditor();
+    bindEvents();
+    renderMarksEntry();
+    loadStudentsForSchool();
+});
+</script>
+  <script src="../../assets/js/main-nav.js"></script>
+</body>
+</html>

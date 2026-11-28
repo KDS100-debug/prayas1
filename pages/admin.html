@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRAYAS Admin</title>
+  <link rel="stylesheet" href="../assets/css/advanced-theme.css">
+</head>
+<body class="admin-page">
+  <nav class="navbar">
+    <a class="logo" href="../index.html" aria-label="Back to Prayas home">
+      <img src="../assets/images/Prayas/logo.jpg" alt="Prayas Logo">
+      <span>Prayas Admin</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Public Home</a></li>
+      <li><a href="#admin-student-details-section">Student Details</a></li>
+      <li><button id="adminLoginLink" class="nav-login-link admin-nav-login" type="button">Sign in</button></li>
+    </ul>
+  </nav>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-sidebar-brand">
+        <span class="admin-sidebar-mark">P</span>
+        <div><strong>Admin Console</strong><small>PAC internal tools</small></div>
+      </div>
+      <div class="admin-sidebar-status">
+        <span class="admin-status-dot"></span>
+        <span>Protected workspace</span>
+      </div>
+      <nav class="admin-sidebar-nav">
+        <a href="#admin-analytics-section"><span>Analytics</span>Super Admin Analytics</a>
+        <a class="is-active" href="school/admit-card-template-1.html"><span>▣</span>Admit Card</a>
+        <a href="school/marksheet.html"><span>▤</span>Marksheet</a>
+        <a href="payment-verify.html"><span>✓</span>Payment Verify</a>
+        <a href="#admin-student-details-section"><span>♙</span>Student Details</a>
+        <a href="publications/publications.html"><span>▥</span>Publication Ledger</a>
+        <a href="book-rally/bookrally.html?admin=superadmin#publication-party-balances"><span>◈</span>Publication Party Balances</a>
+        <a href="amar-pathar/amarpathar.html?admin=superadmin#amar-party-balances"><span>◆</span>Amar Pathar Party Balance</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="../index.html">← Public website</a>
+        <button id="adminSidebarLoginLink" type="button" class="admin-sidebar-login">Sign in</button>
+      </div>
+    </aside>
+
+    <main class="admin-page-main">
+    <section id="admin-overview" class="admin-page-hero">
+      <p class="eyebrow">Protected workspace</p>
+      <h1>Administration</h1>
+    </section>
+
+    <section id="adminAccessSection" class="authority-section" aria-live="polite">
+      <div class="authority-card">
+        <h2>Admin Access</h2>
+        <p id="adminAccessMessage">Select an account and enter the password to unlock admin tools.</p>
+        <div id="adminAccessGrid" class="authority-grid admin-access-grid"></div>
+      </div>
+    </section>
+
+    <section id="admin-analytics-section" class="admin-analytics-section" aria-hidden="true" hidden>
+      <div class="admin-analytics-header">
+        <div>
+          <p class="eyebrow">Super Admin</p>
+          <h2>Student &amp; Balance Analytics</h2>
+          <p id="admin-analytics-status">Analytics are locked until Super Admin login.</p>
+        </div>
+        <button id="admin-analytics-refresh" class="admin-analytics-refresh" type="button">Refresh Analytics</button>
+      </div>
+      <div class="admin-analytics-cards" aria-live="polite">
+        <article class="admin-analytics-card"><span>Total Enrolled</span><strong id="analytics-total-students">—</strong><small>Across all schools</small></article>
+        <article class="admin-analytics-card"><span>Schools Reporting</span><strong id="analytics-school-count">—</strong><small>Student registers loaded</small></article>
+        <article class="admin-analytics-card"><span>Classes Selected</span><strong id="analytics-class-selected">—</strong><small>Students with a class</small></article>
+        <article class="admin-analytics-card"><span>Class Groups</span><strong id="analytics-class-groups">—</strong><small>Unique class entries</small></article>
+        <article class="admin-analytics-card"><span>Publication Balance</span><strong id="analytics-publication-balance">—</strong><small>Book Rally parties</small></article>
+        <article class="admin-analytics-card"><span>Amar Pathar Balance</span><strong id="analytics-amar-balance">—</strong><small>Party balances</small></article>
+      </div>
+      <div class="admin-analytics-chart-grid">
+        <div class="admin-analytics-panel">
+          <h3>Students by School</h3>
+          <div id="analytics-school-chart" class="admin-analytics-chart" aria-label="Student count by school"></div>
+        </div>
+        <div class="admin-analytics-panel">
+          <h3>Balance Overview</h3>
+          <div id="analytics-balance-chart" class="admin-analytics-chart" aria-label="Balance overview"></div>
+        </div>
+      </div>
+      <div class="admin-analytics-grid">
+        <div class="admin-analytics-panel">
+          <h3>School-wise Enrollment</h3>
+          <div class="admin-analytics-table-wrap"><table class="admin-analytics-table"><thead><tr><th>School</th><th>Students</th><th>Class Selected</th><th>Top Class</th></tr></thead><tbody id="analytics-school-results"><tr><td colspan="4">Login as Super Admin to load analytics.</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-analytics-panel">
+          <h3>Class Distribution</h3>
+          <div class="admin-analytics-table-wrap"><table class="admin-analytics-table"><thead><tr><th>Class</th><th>Students</th><th>Share</th></tr></thead><tbody id="analytics-class-results"><tr><td colspan="3">No analytics loaded.</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-student-details-section" class="admin-student-details-section" aria-hidden="true" hidden>
+      <div class="admin-student-header">
+        <div>
+          <h2>Student Details</h2>
+          <p id="admin-student-access-message">Login as an admin to view student records.</p>
+        </div>
+        <span id="admin-student-record-count" class="admin-student-record-count">0 records</span>
+      </div>
+      <form id="admin-student-filter-form" class="admin-student-filters">
+        <div class="admin-student-filter-grid">
+          <div class="admin-student-field"><label for="admin-student-school">School</label><select id="admin-student-school"></select></div>
+          <div class="admin-student-field"><label for="admin-student-name">Student Name</label><input id="admin-student-name" type="search" autocomplete="off" placeholder="Student name"></div>
+          <div class="admin-student-field"><label for="admin-student-class">Class</label><input id="admin-student-class" type="search" autocomplete="off" placeholder="Class"></div>
+          <div class="admin-student-field"><label for="admin-student-caste">Caste</label><input id="admin-student-caste" type="search" autocomplete="off" placeholder="Caste"></div>
+        </div>
+        <div class="admin-student-actions">
+          <button class="admin-student-btn" type="submit">Search</button>
+          <button id="admin-student-clear" class="admin-student-btn secondary" type="button">Clear</button>
+          <button id="admin-student-reload" class="admin-student-btn secondary" type="button">Reload</button>
+          <button id="admin-student-download" class="admin-student-btn secondary" type="button">Download CSV</button>
+        </div>
+      </form>
+      <p id="admin-student-status" class="admin-student-status" aria-live="polite">Student details are locked.</p>
+      <div class="admin-student-table-wrap">
+        <table class="admin-student-table">
+          <thead><tr><th>Admission Date</th><th>Student ID</th><th>Name</th><th>Father Name</th><th>Mother Name</th><th>Phone Number</th><th>Email</th><th>Class</th><th>Roll Number</th><th>Date of Birth</th><th>Gender</th><th>Caste</th><th>Address</th><th>Aadhar Number</th></tr></thead>
+          <tbody id="admin-student-results"><tr><td colspan="14" class="admin-student-empty">Login as an admin to view student records.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <footer class="home-footer"><div class="footer-bottom-container"><p>© 2026 PRAYAS ADHYAYAN CHAKRA</p><a href="../index.html">Return to public website</a></div></footer>
+
+  <div id="adminLoginModal" class="authority-modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginModalTitle">
+    <div class="authority-dialog">
+      <h2 id="adminLoginModalTitle">Admin Login</h2>
+      <label for="adminLoginType">Select Login Type</label>
+      <select id="adminLoginType"><option value="">--Select Login--</option><option value="admin">Admin Login</option><option value="department">Department Login</option></select>
+      <div id="adminLoginFields">
+        <p>Select an admin account and enter its password.</p>
+        <div class="admin-account-grid" role="group" aria-label="Admin accounts">
+          <button class="admin-account-option is-selected" type="button" data-admin-account="superadmin">Super Admin</button>
+          <button class="admin-account-option" type="button" data-admin-account="bokakhatadmin">Bokakhat Admin</button>
+          <button class="admin-account-option" type="button" data-admin-account="mohuramukhadmin">Mohuramukh Admin</button>
+          <button class="admin-account-option" type="button" data-admin-account="brahmaputraadmin">Brahmaputra Admin</button>
+        </div>
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password">
+        <label class="password-reveal-toggle"><input type="checkbox" data-password-toggle="adminPassword"> Show password</label>
+        <div class="authority-actions"><button id="adminLoginSubmit" class="authority-submit" type="button">Login</button><button id="adminLoginCancel" class="authority-cancel" type="button">Cancel</button></div>
+      </div>
+      <p id="adminLoginMessage" class="authority-message"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/authority-login.js"></script>
+  <script src="../assets/js/admin-student-details.js"></script>
+  <script src="../assets/js/admin-analytics.js"></script>
+  <script src="../assets/js/main-nav.js"></script>
+</body>
+</html>
